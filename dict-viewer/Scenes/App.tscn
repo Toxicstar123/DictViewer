@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://2bbh2rtb82sa"]
+
+[ext_resource type="Script" uid="uid://b65hx27pxw4mj" path="res://Scripts/screen.gd" id="1_lp4n7"]
+
+[node name="App" type="Node2D" unique_id=308313102]
+
+[node name="Screen" type="Node" parent="." unique_id=668826137]
+script = ExtResource("1_lp4n7")
+
+[node name="Tree" type="Tree" parent="Screen" unique_id=547431974]
+offset_right = 263.0
+offset_bottom = 159.0
+columns = 3
+
+[node name="View" type="Camera2D" parent="." unique_id=1183317408]
