@@ -2,14 +2,108 @@
 
 [ext_resource type="Script" uid="uid://b65hx27pxw4mj" path="res://Scripts/screen.gd" id="1_lp4n7"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_r030d"]
+font_size = 32
+font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+
 [node name="App" type="Node2D" unique_id=308313102]
 
 [node name="Screen" type="Node" parent="." unique_id=668826137]
 script = ExtResource("1_lp4n7")
 
 [node name="Tree" type="Tree" parent="Screen" unique_id=547431974]
-offset_right = 263.0
-offset_bottom = 159.0
+offset_left = -571.0
+offset_top = -170.0
+offset_right = 574.0
+offset_bottom = 318.0
 columns = 3
 
+[node name="LineEdit" type="LineEdit" parent="Screen" unique_id=1554209612]
+offset_left = -113.0
+offset_top = -288.0
+offset_right = 105.0
+offset_bottom = -211.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+placeholder_text = "Input Here"
+alignment = 1
+
+[node name="Buttons" type="Node" parent="Screen" unique_id=1409714994]
+
+[node name="Replace" type="Button" parent="Screen/Buttons" unique_id=994095315]
+offset_left = -554.0
+offset_top = -316.0
+offset_right = -353.0
+offset_bottom = -259.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "Replace
+"
+
+[node name="Add" type="Button" parent="Screen/Buttons" unique_id=1525879440]
+offset_left = -554.0
+offset_top = -247.0
+offset_right = -354.0
+offset_bottom = -190.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "Add"
+
+[node name="Delete" type="Button" parent="Screen/Buttons" unique_id=633751473]
+offset_left = -334.0
+offset_top = -316.0
+offset_right = -134.0
+offset_bottom = -259.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "Delete"
+
+[node name="Confirm_Screen" type="Node" parent="Screen" unique_id=134767006]
+
+[node name="ColorRect" type="ColorRect" parent="Screen/Confirm_Screen" unique_id=1880304047]
+visible = false
+offset_left = -231.0
+offset_top = -67.0
+offset_right = 240.0
+offset_bottom = 171.0
+color = Color(0.7607843, 1, 1, 1)
+
+[node name="Label" type="Label" parent="Screen/Confirm_Screen" unique_id=1136818780]
+visible = false
+offset_left = -204.0
+offset_top = -52.0
+offset_right = 221.0
+offset_bottom = 89.0
+text = "Are you certain you want 
+to delete everything under 
+X?"
+label_settings = SubResource("LabelSettings_r030d")
+horizontal_alignment = 1
+
+[node name="Yes" type="Button" parent="Screen/Confirm_Screen" unique_id=1903798216]
+visible = false
+offset_left = -191.0
+offset_top = 87.0
+offset_right = -24.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "Yes"
+
+[node name="No" type="Button" parent="Screen/Confirm_Screen" unique_id=1722392699]
+visible = false
+offset_left = 33.0
+offset_top = 87.0
+offset_right = 203.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "No"
+
 [node name="View" type="Camera2D" parent="." unique_id=1183317408]
+
+[connection signal="pressed" from="Screen/Buttons/Replace" to="Screen" method="_on_replace_pressed"]
+[connection signal="pressed" from="Screen/Buttons/Add" to="Screen" method="_on_add_pressed"]
+[connection signal="pressed" from="Screen/Buttons/Delete" to="Screen" method="_on_delete_pressed"]
+[connection signal="pressed" from="Screen/Confirm_Screen/Yes" to="Screen" method="_on_yes_pressed"]
+[connection signal="pressed" from="Screen/Confirm_Screen/No" to="Screen" method="_on_no_pressed"]
