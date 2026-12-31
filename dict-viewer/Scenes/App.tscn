@@ -6,6 +6,10 @@
 font_size = 32
 font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_c2fln"]
+font_size = 32
+font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+
 [node name="App" type="Node2D" unique_id=308313102]
 
 [node name="Screen" type="Node" parent="." unique_id=668826137]
@@ -58,22 +62,49 @@ theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
 theme_override_font_sizes/font_size = 32
 text = "Delete"
 
+[node name="Search" type="Button" parent="Screen/Buttons" unique_id=1848429519]
+offset_left = -334.0
+offset_top = -246.0
+offset_right = -134.0
+offset_bottom = -189.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "Search"
+
+[node name="Undo" type="Button" parent="Screen/Buttons" unique_id=438587018]
+offset_left = 117.0
+offset_top = -315.0
+offset_right = 173.0
+offset_bottom = -262.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "<="
+
+[node name="Redo" type="Button" parent="Screen/Buttons" unique_id=382467352]
+offset_left = 185.0
+offset_top = -315.0
+offset_right = 241.0
+offset_bottom = -262.0
+theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
+theme_override_font_sizes/font_size = 32
+text = "=>"
+
 [node name="Confirm_Screen" type="Node" parent="Screen" unique_id=134767006]
 
 [node name="ColorRect" type="ColorRect" parent="Screen/Confirm_Screen" unique_id=1880304047]
 visible = false
-offset_left = -231.0
-offset_top = -67.0
-offset_right = 240.0
-offset_bottom = 171.0
+offset_left = -445.0
+offset_top = -82.0
+offset_right = 449.0
+offset_bottom = 369.7452
 color = Color(0.7607843, 1, 1, 1)
 
 [node name="Label" type="Label" parent="Screen/Confirm_Screen" unique_id=1136818780]
 visible = false
-offset_left = -204.0
-offset_top = -52.0
-offset_right = 221.0
-offset_bottom = 89.0
+offset_left = -489.0
+offset_top = -58.0
+offset_right = 490.0
+offset_bottom = 266.79764
 text = "Are you certain you want 
 to delete everything under 
 X?"
@@ -100,10 +131,45 @@ theme_override_colors/font_color = Color(0.8745098, 0.5529412, 0.27450982, 1)
 theme_override_font_sizes/font_size = 32
 text = "No"
 
+[node name="Warning_Screen" type="Node" parent="Screen" unique_id=433205988]
+
+[node name="ColorRect" type="ColorRect" parent="Screen/Warning_Screen" unique_id=94120201]
+visible = false
+offset_left = -263.0
+offset_top = -169.0
+offset_right = 262.0
+offset_bottom = 317.0
+color = Color(0.7607843, 1, 1, 1)
+
+[node name="Label" type="Label" parent="Screen/Warning_Screen" unique_id=302179669]
+visible = false
+offset_left = -263.0
+offset_top = -96.0
+offset_right = 262.0
+offset_bottom = 317.0
+text = "X"
+label_settings = SubResource("LabelSettings_c2fln")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Close" type="Button" parent="Screen/Warning_Screen" unique_id=1140897610]
+visible = false
+offset_left = 187.0
+offset_top = -169.0
+offset_right = 262.0
+offset_bottom = -96.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "X"
+
 [node name="View" type="Camera2D" parent="." unique_id=1183317408]
 
 [connection signal="pressed" from="Screen/Buttons/Replace" to="Screen" method="_on_replace_pressed"]
 [connection signal="pressed" from="Screen/Buttons/Add" to="Screen" method="_on_add_pressed"]
 [connection signal="pressed" from="Screen/Buttons/Delete" to="Screen" method="_on_delete_pressed"]
+[connection signal="pressed" from="Screen/Buttons/Search" to="Screen" method="_on_search_pressed"]
+[connection signal="pressed" from="Screen/Buttons/Undo" to="Screen" method="_on_undo_pressed"]
+[connection signal="pressed" from="Screen/Buttons/Redo" to="Screen" method="_on_redo_pressed"]
 [connection signal="pressed" from="Screen/Confirm_Screen/Yes" to="Screen" method="_on_yes_pressed"]
 [connection signal="pressed" from="Screen/Confirm_Screen/No" to="Screen" method="_on_no_pressed"]
+[connection signal="pressed" from="Screen/Warning_Screen/Close" to="Screen" method="_on_close_pressed"]
